@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.25)
+project(CenterraConsumer LANGUAGES CXX)
+find_package(Centerra CONFIG REQUIRED)
+add_executable(consumer consumer.cpp)
+target_link_libraries(consumer PRIVATE Centerra::SDK)
+target_compile_options(consumer PRIVATE /guard:cf /GS /sdl /W4 /permissive-)
+target_link_options(consumer PRIVATE /guard:cf /DYNAMICBASE /NXCOMPAT /HIGHENTROPYVA /CETCOMPAT /INCREMENTAL:NO)

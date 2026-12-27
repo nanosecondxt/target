@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "project": "Example",
+  "release": 1,
+  "build": "local",
+  "mode": "development",
+  "preset": "light",
+  "resources": "assets",
+  "output": "protected"
+}

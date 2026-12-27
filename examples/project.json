@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "project": "Example",
+  "preset": "light",
+  "mode": "development",
+  "resources": "assets",
+  "output": "planned-functions",
+  "release": 1,
+  "build": "local-1",
+  "functionProtection": {
+    "defaultPolicy": "automatic",
+    "include": [
+      "src/**"
+    ],
+    "exclude": [
+      "tests/**",
+      "third_party/**"
+    ],
+    "overrides": {}
+  }
+}

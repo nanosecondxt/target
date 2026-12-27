@@ -1,0 +1,1454 @@
+CENTERRA PROTECT X — MAXIMUM SECURITY EDITION
+
+Master engineering and implementation specification
+
+Act as a principal C++ systems engineer, Windows security architect, compiler engineer, cryptographic engineer, software protection specialist, and senior build infrastructure developer.
+
+Your task is to design, implement, test, optimize, and document Centerra Protect X, a comprehensive, commercially maintainable software protection platform for applications that I own or am explicitly authorized to protect.
+
+This must be a custom-engineered platform with its own architecture, developer SDK, compiler integration, verified virtual machine, resource vault, integrity system, licensing engine, update framework, and build orchestration.
+
+The objective is to achieve the strongest practical security and intellectual property protection possible while maintaining semantic correctness, performance, compatibility, transparency, and system safety.
+
+Do not reduce this project to a simple demonstration, a collection of unrelated code snippets, or a basic executable packer.
+
+⸻
+
+1. Mandatory development instructions
+
+Take as much time as necessary to design, implement, test, review, and improve this project.
+
+Prioritize security, correctness, completeness, maintainability, and reliability over response speed.
+
+* Think through the architecture before implementing it.
+* Identify weaknesses and address them before finalizing modules.
+* Develop original Centerra-specific architecture and formats.
+* Implement complete, functional source files.
+* Do not provide pseudocode in place of implementation.
+* Do not leave TODOs or empty security-critical functions.
+* Do not invent Windows APIs, compiler capabilities, or cryptographic primitives.
+* Do not silently omit requirements.
+* Do not claim that something is implemented when it is only planned.
+* Do not claim that code has been tested unless you actually ran the tests.
+* Do not claim that the project is impossible to reverse engineer.
+* Do not substitute unnecessary complexity for meaningful security.
+* Review every module for security vulnerabilities.
+* Use established, publicly reviewed cryptographic algorithms.
+* Implement custom infrastructure around standard cryptographic primitives.
+* Avoid hardcoded production secrets.
+* Preserve application functionality and performance.
+* Maintain a detailed implementation checklist.
+* If the project exceeds your response limit, continue in sequential stages without dropping requirements.
+* If you have access to a coding workspace, create the actual files, compile the project, run tests, inspect failures, and fix errors.
+* If you cannot run Windows-specific tests, clearly identify the remaining validation requirements.
+
+Treat this as a serious commercial software engineering project rather than a quick prototype.
+
+⸻
+
+2. Development environment
+
+Target the following environment:
+
+* Visual Studio 2022
+* C++20
+* MSVC compiler
+* Windows 10 and Windows 11
+* x64 architecture
+* Windows SDK
+* CMake
+* LLVM/Clang tooling where appropriate for source-level compiler integration
+* Windows CNG
+* Windows-supported security APIs
+* Static and dynamic libraries
+* Minimal, audited third-party dependencies
+
+The project must support:
+
+* Debug builds
+* Release builds
+* RelWithDebInfo builds
+* Automated testing
+* CI/CD integration
+* Reproducible build configurations
+* Developer SDK integration
+* Interactive and noninteractive operation
+
+Use custom Centerra components wherever appropriate, but never invent custom cryptographic algorithms.
+
+⸻
+
+3. Product identity and professional CLI
+
+Brand the platform as:
+
+CENTERRA PROTECT X
+
+Subtitle:
+
+Software Protection and Integrity Framework
+
+Visual identity:
+
+* Black background
+* Purple accents
+* White text
+* Professional ASCII branding
+* Clean terminal output
+* Consistent spacing
+* Minimal visual clutter
+* ANSI color support with a plain-text fallback
+* No unnecessary animations
+
+Create a professional interactive CLI resembling:
+
+====================================================
+                 CENTERRA PROTECT X
+          Software Protection and Integrity
+====================================================
+  [1] Light
+  [2] Medium
+  [3] High
+  [4] Enterprise
+  [5] Maximum Security
+Select protection preset: 5
+Project configuration: project.json
+Resource directory: ./assets
+Output directory: ./protected
+[OK] Configuration validated
+[OK] Function inventory generated
+[OK] Protection policies evaluated
+[OK] Bytecode verified
+[OK] Resource vault authenticated
+[OK] Integrity manifest generated
+[OK] Release artifacts verified
+Protection process completed.
+
+Implement:
+
+* Interactive preset selection.
+* Project selection.
+* Input and output path validation.
+* Configuration loading.
+* Progress indicators.
+* Structured error messages.
+* Meaningful exit codes.
+* Build summaries.
+* Security coverage reports.
+* Dry-run mode.
+* Noninteractive operation.
+* CI/CD compatibility.
+* Machine-readable JSON output.
+* Safe handling of Unicode paths.
+* Transactional output generation.
+
+Suggested commands:
+
+centerra protect --config project.json
+centerra protect --preset maximum --config project.json
+centerra protect --config project.json --dry-run
+centerra functions scan --config project.json
+centerra functions report --config project.json
+centerra vault pack --input assets --output assets.cpvault
+centerra vault verify --input assets.cpvault
+centerra manifest verify --input release.cpm
+centerra license verify --input license.cplic
+centerra update verify --input update.cpupdate
+centerra benchmark --suite all
+centerra audit --config project.json
+centerra doctor
+centerra --version
+
+Every advertised command must have a real implementation before being presented as available.
+
+⸻
+
+4. Core architecture
+
+Develop a modular platform containing the following components:
+
+1. CLI and console framework.
+2. Configuration and policy engine.
+3. Build orchestration engine.
+4. Automatic function inventory.
+5. Compiler integration.
+6. Function protection policy engine.
+7. Verified custom bytecode compiler.
+8. Custom virtual machine.
+9. Cryptographic abstraction layer.
+10. Secure key management.
+11. Resource vault.
+12. Protected string and asset management.
+13. Signed integrity manifests.
+14. Licensing engine.
+15. Secure update framework.
+16. Release signing integration.
+17. Developer SDK.
+18. Security auditing.
+19. Automated testing.
+20. Fuzz testing.
+21. Performance benchmarking.
+22. Coverage reporting.
+23. Documentation and deployment tools.
+
+Each component must have:
+
+* A clearly defined responsibility.
+* Explicit trust boundaries.
+* Public interfaces.
+* Private implementation details.
+* Unit tests.
+* Integration tests where appropriate.
+* Documented failure behavior.
+* Security considerations.
+* Minimal coupling to unrelated components.
+
+Avoid a monolithic implementation.
+
+⸻
+
+5. Protection presets
+
+Implement five configurable protection presets.
+
+Light
+
+* SHA-256 integrity hashing.
+* Signed release manifests.
+* Authenticated resource encryption.
+* Secure configuration validation.
+* Standard Windows exploit mitigations.
+* Private debug symbol handling.
+* Minimal runtime overhead.
+
+Medium
+
+Everything in Light, plus:
+
+* Versioned resource vault.
+* Developer-integrated bytecode execution.
+* Bytecode verification.
+* Authenticated bytecode packages.
+* Bounded resource decompression.
+* Protected string assets.
+* Resource caching.
+* Runtime integrity verification.
+
+High
+
+Everything in Medium, plus:
+
+* Hardware-backed key storage where supported.
+* Signed offline licenses.
+* Key rotation.
+* Signed update packages.
+* Rollback protection.
+* Strict execution budgets.
+* Stronger build validation.
+* Reproducible build verification.
+* Comprehensive security auditing.
+* Automatic project-wide function protection policies.
+
+Enterprise
+
+Everything in High, plus:
+
+* Centralized signing infrastructure.
+* Role-separated release approvals.
+* HSM-backed signing integration.
+* Revocation infrastructure.
+* Signed release provenance.
+* Dependency auditing.
+* Enterprise deployment policies.
+* Privacy-conscious security event reporting.
+* Separate development and production trust domains.
+
+Maximum Security
+
+Everything in Enterprise, plus:
+
+* Strict fail-closed verification for protected assets and authorization decisions.
+* Independent trust domains for licensing, updates, and resource signing.
+* Mandatory release artifact verification.
+* Strongest supported hardware-backed key protection.
+* Short-lived authorization credentials where appropriate.
+* Multi-stage release approval.
+* Continuous fuzz testing.
+* Security regression testing.
+* Build-time security policy enforcement.
+* Secure recovery and key-compromise procedures.
+* Required function protection coverage policies.
+* Explicit reporting of unsupported functions.
+* Automatic build failure when mandatory security requirements cannot be satisfied.
+
+Maximum Security must provide stronger verifiable security guarantees, not merely additional code or unnecessary runtime overhead.
+
+Do not silently downgrade security requirements.
+
+⸻
+
+6. Automatic project-wide function protection
+
+Centerra Protect X must support automatic protection of all eligible developer-owned functions within an integrated C++ project, without requiring the developer to manually annotate every function.
+
+The goal is the broadest reliable protection coverage possible across the application.
+
+Implement a custom function inventory and protection policy engine.
+
+Automatic function discovery
+
+Discover functions through supported compiler integration.
+
+Account for:
+
+* Free functions.
+* Member functions.
+* Static member functions.
+* Internal helper functions.
+* Private methods.
+* Public methods.
+* Constructors.
+* Destructors.
+* Inline functions.
+* Template instantiations.
+* Lambda call operators.
+* Recursive functions.
+* Overloaded functions.
+* Functions across multiple translation units.
+* Compiler-generated functions where identifiable.
+
+Distinguish between:
+
+* Developer-owned application code.
+* Third-party libraries.
+* Standard library code.
+* Windows system components.
+* Generated code.
+* Test code.
+* Unsupported functions.
+
+Do not automatically transform third-party binaries, operating system components, or arbitrary executables.
+
+Function protection policies
+
+Support project-wide defaults and per-function overrides.
+
+Available policies:
+
+* automatic: Apply the strongest supported protection policy.
+* native: Preserve native execution while applying build security.
+* verified_vm: Compile eligible developer-owned logic into verified bytecode.
+* excluded: Explicitly exclude a function with a recorded reason.
+* required: Fail the build if the requested protection cannot be applied.
+
+Provide a strict mode that fails the build if a required function cannot be protected.
+
+Automatic protection coverage
+
+Where applicable, provide:
+
+* Compiler-supported security mitigations.
+* Verified bytecode compilation for supported application logic.
+* Authenticated bytecode packaging.
+* Signed release manifests.
+* Protected string and resource assets.
+* Integrity verification.
+* Release artifact signing.
+* Removal of unnecessary debug information from public releases.
+* Private retention of debugging symbols.
+* Build-time checks for accidentally exposed secrets.
+* Build-time checks for internal assets.
+* Project-wide security policy enforcement.
+
+Do not claim universal C++ function virtualization support.
+
+Reject unsupported constructs rather than generating incorrect code.
+
+Preserve native execution where explicitly permitted.
+
+Function coverage reporting
+
+Generate human-readable and machine-readable reports containing:
+
+* Total discovered functions.
+* Eligible functions.
+* Successfully protected functions.
+* Functions remaining native.
+* Excluded functions.
+* Unsupported functions.
+* Reasons for exclusions.
+* Protection policy applied to each function.
+* Verification results.
+* Performance measurements.
+* Required functions that failed protection.
+
+Calculate protection coverage using the eligible function count and separately report total project coverage.
+
+Keep a private mapping between original functions and protected artifacts for debugging.
+
+Semantic correctness
+
+Preserve:
+
+* Calling conventions.
+* Return values.
+* Side effects.
+* Exceptions.
+* Object lifetimes.
+* Memory ownership.
+* Thread safety.
+* Initialization order.
+* Error behavior.
+* Supported language semantics.
+
+Test transformed functions against their native equivalents.
+
+Benchmark performance-sensitive functions.
+
+Never silently skip unsupported functions.
+
+Example configuration:
+
+{
+  "project": "CenterraApplication",
+  "preset": "maximum",
+  "functionProtection": {
+    "discovery": "automatic",
+    "defaultPolicy": "automatic",
+    "include": [
+      "src/**"
+    ],
+    "exclude": [
+      "third_party/**",
+      "tests/**"
+    ],
+    "strictRequiredFunctions": true,
+    "preserveSemantics": true,
+    "generateCoverageReport": true,
+    "verifyNativeEquivalence": true
+  },
+  "security": {
+    "signedManifests": true,
+    "authenticatedResources": true,
+    "verifiedBytecode": true,
+    "secureBuild": true,
+    "failClosed": true
+  }
+}
+
+The objective is broad, reliable protection coverage of developer-owned code, not indiscriminate modification of every executable instruction.
+
+⸻
+
+7. Custom cryptographic engine
+
+Implement a dedicated cryptographic abstraction using Windows CNG.
+
+Required capabilities:
+
+* AES-256-GCM authenticated encryption.
+* SHA-256.
+* SHA-384 where appropriate.
+* ECDSA P-256 signatures.
+* ECDH with a reviewed key-derivation mechanism where appropriate.
+* HKDF-SHA-256 using a vetted implementation.
+* Cryptographically secure random generation.
+* Secure key generation.
+* Key identifiers.
+* Key rotation.
+* Key revocation.
+* Constant-time comparison where relevant.
+* Secure memory cleanup.
+* RAII management of cryptographic handles.
+* Explicit error handling for every cryptographic operation.
+
+Mandatory cryptographic security rules
+
+* Never hardcode production private keys.
+* Never reuse an AES-GCM nonce under the same key.
+* Authenticate security-relevant metadata.
+* Separate encryption keys from signing keys.
+* Separate development keys from production keys.
+* Never release unauthenticated plaintext.
+* Never silently downgrade cryptographic algorithms.
+* Never implement custom cryptographic primitives.
+* Never log private keys, plaintext secrets, or authentication tokens.
+* Reject unsupported algorithm identifiers and versions.
+* Use known-answer tests and negative tests.
+* Document key lifetime and nonce management.
+* Enforce appropriate per-key usage limits.
+* Fail safely when secure random generation fails.
+
+Provide a key-provider interface supporting:
+
+* Ephemeral development keys.
+* Windows DPAPI for appropriate local secrets.
+* Windows CNG key storage providers.
+* TPM-backed keys where supported.
+* External signing services.
+* HSM-backed signing.
+
+Private release-signing keys must remain outside distributed applications.
+
+Implement secure cleanup of sensitive buffers where practical, while documenting limitations of memory protection.
+
+⸻
+
+8. Custom resource vault
+
+Design a custom, versioned .cpvault format.
+
+The vault must support:
+
+* Format identification.
+* Format versioning.
+* Resource identifiers.
+* Resource type metadata.
+* Resource indexing.
+* Per-resource authenticated encryption.
+* Optional bounded compression.
+* Authenticated metadata.
+* Signed package manifests.
+* Key identifiers.
+* Lazy resource loading.
+* Bounded memory caching.
+* Resource integrity verification.
+* Controlled extraction through the developer SDK.
+* Resource size limits.
+* Explicit format compatibility rules.
+* Transactional package creation.
+
+Define the binary format precisely, including:
+
+* Field widths.
+* Byte order.
+* Maximum sizes.
+* Validation rules.
+* Authentication boundaries.
+* Version compatibility.
+* Reserved fields.
+* Error behavior.
+
+The parser must reject:
+
+* Truncated files.
+* Invalid magic values.
+* Unsupported versions.
+* Integer overflow.
+* Invalid offsets.
+* Overlapping regions where prohibited.
+* Duplicate identifiers.
+* Excessive resource counts.
+* Oversized allocations.
+* Invalid authentication tags.
+* Invalid signatures.
+* Decompression bombs.
+* Unexpected trailing data where prohibited.
+* Inconsistent metadata.
+* Unsupported compression methods.
+* Unsupported encryption algorithms.
+
+Authenticate metadata before trusting it.
+
+Apply strict allocation limits even before authentication.
+
+Use transactional package creation and safe temporary files.
+
+Never expose decrypted resource contents before authentication succeeds.
+
+⸻
+
+9. Custom verified virtual machine
+
+Implement an original, documented, register-based virtual machine for developer-owned application logic.
+
+The VM must be integrated through an explicit developer SDK and supported compiler integration.
+
+The architecture must be custom to Centerra Protect X while remaining maintainable and independently testable.
+
+VM architecture
+
+Support:
+
+* Versioned bytecode.
+* Custom instruction encoding.
+* Fixed-width or explicitly validated variable-width operands.
+* Typed registers.
+* Arithmetic operations.
+* Logical operations.
+* Comparison operations.
+* Conditional branches.
+* Unconditional branches.
+* Bounded function calls.
+* Local variables.
+* Explicit return instructions.
+* Restricted memory operations.
+* Allowlisted host functions.
+* Deterministic execution.
+* Configurable execution budgets.
+* Authenticated bytecode packages.
+
+Create separate modules for:
+
+* Instruction definitions.
+* Bytecode serialization.
+* Bytecode decoding.
+* Static verification.
+* Interpreter execution.
+* Execution budgeting.
+* Host function registration.
+* Diagnostics.
+* SDK integration.
+* Benchmarking.
+* Automated testing.
+
+Bytecode verifier
+
+The verifier must validate:
+
+* Instruction boundaries.
+* Valid opcode values.
+* Operand ranges.
+* Register initialization.
+* Type compatibility.
+* Branch destinations.
+* Function boundaries.
+* Call depth.
+* Stack and memory limits.
+* Host function permissions.
+* Bytecode version compatibility.
+* Function signatures.
+* Control-flow consistency.
+
+Runtime execution
+
+Runtime execution must enforce:
+
+* Maximum instruction count.
+* Maximum call depth.
+* Maximum memory usage.
+* Bounds-checked memory access.
+* Safe arithmetic semantics.
+* Defined division-by-zero behavior.
+* Explicit error reporting.
+* No unrestricted native memory access.
+* No arbitrary system calls.
+* No unrestricted native function invocation.
+
+Use authenticated bytecode packages and a clearly documented instruction set.
+
+Optimize the interpreter through normal compiler optimizations, profiling, efficient data structures, and careful memory management.
+
+Do not implement security-tool evasion, deceptive junk-code generation, debugger interference, undocumented kernel probing, or arbitrary executable rewriting.
+
+⸻
+
+10. Integrity and tamper detection
+
+Implement a signed manifest system containing:
+
+* Application identifier.
+* Release version.
+* Build identifier.
+* Component identifiers.
+* Component hashes.
+* Resource package hashes.
+* Bytecode package hashes.
+* Signing key identifier.
+* Minimum compatible version.
+* Security policy version.
+* Digital signature.
+
+Verify manifests using trusted public keys.
+
+Implement:
+
+* Startup verification.
+* Resource verification before use.
+* Verification of update packages.
+* Authenticode validation where appropriate.
+* Clear verification error categories.
+* Configurable, non-destructive failure handling.
+* Safe recovery procedures.
+* Component version compatibility.
+* Trusted signing-key selection.
+* Key revocation checks where available.
+
+Avoid relying on a plain hash stored alongside the file as proof of authenticity.
+
+Prevent time-of-check/time-of-use vulnerabilities where practical by verifying the same file handles or immutable buffers that are subsequently consumed.
+
+Never delete user files, terminate unrelated processes, interfere with security software, or damage the operating system in response to verification failures.
+
+⸻
+
+11. Secure licensing engine
+
+Create a custom signed license format .cplic.
+
+Support:
+
+* Product identifiers.
+* License identifiers.
+* Feature entitlements.
+* License schema version.
+* Issue date.
+* Expiration date.
+* Optional offline validity period.
+* Signing key identifier.
+* Digital signature.
+* License renewal.
+* Revocation.
+* Key rotation.
+* Optional privacy-conscious device binding.
+
+Use asymmetric signatures so that clients can verify licenses without possessing license-signing private keys.
+
+Document the limitations of offline expiration and device binding when the user controls the system clock or operating system.
+
+Support optional server-side authorization for sensitive features.
+
+Implement:
+
+* License issuance tools.
+* License verification.
+* Product compatibility checks.
+* Entitlement evaluation.
+* Revocation policy.
+* Grace periods for temporary service outages.
+* Separate development and production license authorities.
+* Secure error handling.
+
+Never use embedded private signing keys for client-side license verification.
+
+⸻
+
+12. Secure update framework
+
+Implement a signed update package format .cpupdate.
+
+Required features:
+
+* Signed update metadata.
+* Artifact hashes.
+* Version compatibility checks.
+* Rollback protection.
+* Key rotation.
+* Revocation support.
+* Atomic installation.
+* Interrupted-update recovery.
+* Safe staging.
+* Path traversal prevention.
+* Strict package size limits.
+* Verification before installation.
+* Clear update logs.
+* Recovery from failed updates.
+* Separation of update metadata and payloads.
+
+Use separate signing roles for release metadata and other security-sensitive artifacts where appropriate.
+
+Never execute an update before authenticating its metadata and payload.
+
+Use an explicit update state machine.
+
+Document the limitations of rollback protection when an attacker controls the entire operating system.
+
+⸻
+
+13. Secure build pipeline
+
+Implement a modular build pipeline:
+
+1. Validate configuration.
+2. Validate input paths.
+3. Validate explicit developer integration.
+4. Discover application functions.
+5. Evaluate protection policies.
+6. Identify unsupported functions.
+7. Compile developer-selected logic to bytecode.
+8. Verify bytecode.
+9. Package resources.
+10. Encrypt protected assets.
+11. Generate release metadata.
+12. Generate integrity manifests.
+13. Sign artifacts through the configured signing provider.
+14. Verify all generated artifacts.
+15. Produce a release report.
+16. Commit output atomically.
+
+Support:
+
+* Debug builds.
+* Release builds.
+* Reproducible build options.
+* Build provenance.
+* Dependency version pinning.
+* Software bill of materials.
+* CI/CD integration.
+* Separate development and production signing.
+* Build failure on critical security validation errors.
+
+Do not expose production signing keys to ordinary build workers.
+
+Do not overwrite existing application files without explicit authorization.
+
+⸻
+
+14. Windows exploit mitigations
+
+Configure applicable compiler and linker protections, subject to toolchain and operating system compatibility.
+
+Evaluate:
+
+* Control Flow Guard.
+* Address Space Layout Randomization.
+* Data Execution Prevention.
+* High-entropy ASLR.
+* Stack buffer protection.
+* SDL checks.
+* Compiler warning level 4.
+* Conformance mode.
+* Supported hardware-enforced stack protection.
+* Supported static analysis.
+* AddressSanitizer in compatible test configurations.
+* Appropriate release optimizations.
+* Safe exception handling where applicable.
+
+Provide CMake security targets and explain which settings apply to each executable and library.
+
+Verify the resulting binaries actually contain the intended mitigations.
+
+Do not silently disable operating system security features.
+
+⸻
+
+15. Security-focused custom architecture
+
+Use:
+
+* RAII.
+* Strongly typed identifiers.
+* Explicit ownership.
+* std::span for bounded views where appropriate.
+* Checked arithmetic.
+* Explicit serialization.
+* Fixed-width integer types.
+* Structured error categories.
+* Safe file handling.
+* Immutable verified objects.
+* Separation of parsing and execution.
+* Separation of trusted and untrusted data.
+* Dependency injection for key providers.
+* Testable interfaces.
+* Least privilege.
+* Thread-safe ownership where necessary.
+
+Do not serialize raw C++ structures directly to disk.
+
+Define explicit wire formats and endianness.
+
+Treat all external files, configurations, licenses, and packages as untrusted until validated.
+
+Document security boundaries and ownership rules.
+
+⸻
+
+16. Threat model
+
+Design protection against:
+
+* Unauthorized modification of distributed application resources.
+* Corrupted or substituted packages.
+* Forged licenses.
+* Unauthorized update packages.
+* Replay and rollback attacks.
+* Accidental disclosure of private signing keys.
+* Malformed input and parser vulnerabilities.
+* Supply-chain compromise.
+* Unauthorized access to locally stored application secrets.
+* Resource extraction where encryption keys are not available to the attacker.
+* Modification of developer-selected application logic.
+* Compromised distribution infrastructure.
+
+For each threat, document:
+
+* Attacker capabilities.
+* Assets at risk.
+* Trust boundaries.
+* Proposed security controls.
+* Residual risks.
+* Verification strategy.
+* Recovery procedures.
+
+Explicitly document limitations when an attacker controls the operating system, process memory, or application execution environment.
+
+Do not claim that client-side encryption, virtualization, or integrity checks make software impossible to reverse engineer.
+
+Do not implement:
+
+* Security-tool evasion.
+* Deceptive junk-code generation.
+* Debugger interference.
+* Undocumented kernel probing.
+* Arbitrary executable rewriting.
+* Destructive tamper responses.
+* Interference with unrelated processes.
+
+Use documented Windows APIs and standard cryptographic libraries.
+
+⸻
+
+17. Project directory structure
+
+Create a complete project similar to:
+
+CenterraProtectX/
+├── CMakeLists.txt
+├── CMakePresets.json
+├── README.md
+├── SECURITY.md
+├── THREAT_MODEL.md
+├── LICENSE
+├── cmake/
+│   ├── SecurityFlags.cmake
+│   ├── CompilerOptions.cmake
+│   └── Testing.cmake
+├── apps/
+│   └── centerra-cli/
+├── core/
+│   ├── configuration/
+│   ├── pipeline/
+│   ├── diagnostics/
+│   └── validation/
+├── crypto/
+│   ├── cng/
+│   ├── hashing/
+│   ├── encryption/
+│   ├── signatures/
+│   ├── key_providers/
+│   └── secure_memory/
+├── functions/
+│   ├── inventory/
+│   ├── compiler_integration/
+│   ├── policies/
+│   └── reporting/
+├── vault/
+│   ├── format/
+│   ├── reader/
+│   ├── writer/
+│   └── compression/
+├── vm/
+│   ├── instructions/
+│   ├── compiler/
+│   ├── verifier/
+│   ├── interpreter/
+│   └── host/
+├── integrity/
+├── licensing/
+├── updates/
+├── sdk/
+│   ├── include/
+│   └── src/
+├── examples/
+├── tests/
+├── fuzz/
+├── benchmarks/
+└── docs/
+
+Expand this structure as necessary.
+
+Every referenced source file must exist and be included in the build configuration.
+
+⸻
+
+18. Testing and security review
+
+Implement comprehensive automated tests.
+
+Cryptographic tests
+
+* Known-answer vectors.
+* Invalid signatures.
+* Invalid authentication tags.
+* Incorrect keys.
+* Corrupted ciphertext.
+* Key rotation.
+* Invalid algorithm identifiers.
+* Nonce management.
+* Secure failure behavior.
+
+Parser tests
+
+* Empty files.
+* Truncated headers.
+* Oversized lengths.
+* Integer overflow.
+* Invalid offsets.
+* Duplicate entries.
+* Malformed metadata.
+* Unsupported versions.
+* Random input.
+* Excessive resource counts.
+* Decompression limits.
+
+VM tests
+
+* Every opcode.
+* Invalid operands.
+* Invalid branch targets.
+* Uninitialized registers.
+* Type mismatches.
+* Execution budget exhaustion.
+* Excessive recursion.
+* Invalid host function calls.
+* Deterministic results.
+* Arithmetic boundary conditions.
+
+Function protection tests
+
+* Free functions.
+* Member functions.
+* Templates.
+* Overloads.
+* Recursion.
+* Unsupported language constructs.
+* Native-versus-VM equivalence.
+* Return values.
+* Side effects.
+* Required protection failures.
+* Coverage report accuracy.
+
+Licensing tests
+
+* Forged licenses.
+* Expired licenses.
+* Invalid product identifiers.
+* Revoked signing keys.
+* Unsupported schemas.
+* Incorrect entitlements.
+
+Update tests
+
+* Corrupted packages.
+* Invalid signatures.
+* Rollback attempts.
+* Interrupted installation.
+* Path traversal.
+* Incompatible versions.
+* Recovery behavior.
+
+Add fuzzing targets for every untrusted parser and bytecode decoder.
+
+Use security regression tests for every discovered vulnerability.
+
+⸻
+
+19. Performance engineering
+
+Benchmark:
+
+* Application startup.
+* Manifest verification.
+* Resource decryption.
+* Resource lookup.
+* Compression and decompression.
+* VM execution.
+* Native versus protected function execution.
+* Memory usage.
+* Package size.
+* Update verification.
+* Build-time overhead.
+
+Use profiling to identify bottlenecks.
+
+Optimize only after measuring.
+
+Never remove authentication, bounds checks, or security validation merely to improve benchmark results.
+
+Keep performance-critical native code outside the VM when necessary.
+
+Allow developers to configure performance budgets.
+
+Generate a report showing:
+
+* Native execution time.
+* Protected execution time.
+* Relative overhead.
+* Memory consumption.
+* Functions exceeding configured budgets.
+* Recommended policy changes.
+
+⸻
+
+20. Developer SDK
+
+Provide a professional C++ developer SDK.
+
+The SDK must support:
+
+* Resource loading.
+* Protected asset retrieval.
+* Manifest verification.
+* License verification.
+* Feature entitlement checks.
+* Verified bytecode execution.
+* Structured error handling.
+* Key-provider integration.
+* Configuration.
+* Diagnostics.
+
+Use a clean public API under a consistent namespace such as:
+
+namespace centerra {
+    // Public SDK interfaces
+}
+
+Provide:
+
+* Public headers.
+* Implementation libraries.
+* CMake integration.
+* Visual Studio integration.
+* Example applications.
+* API documentation.
+* Version compatibility policies.
+* Thread-safety documentation.
+
+Developers should be able to integrate Centerra Protect X into their own projects without manually modifying every function.
+
+⸻
+
+21. Configuration and policy engine
+
+Implement a versioned configuration format.
+
+Support:
+
+* Protection presets.
+* Function discovery.
+* Function protection policies.
+* Resource packaging.
+* Cryptographic providers.
+* Signing providers.
+* Output paths.
+* License policies.
+* Update policies.
+* Performance budgets.
+* Security requirements.
+* Build validation.
+* Reporting preferences.
+
+Validate all configuration fields.
+
+Reject unknown security-critical options rather than silently ignoring them.
+
+Provide:
+
+* Example configurations.
+* Configuration schema.
+* Default values.
+* Configuration migration.
+* Actionable validation errors.
+* Strict production mode.
+
+Production mode must reject insecure development settings.
+
+⸻
+
+22. Maximum implementation quality
+
+Develop a custom Centerra architecture with original:
+
+* Function inventory system.
+* Protection policy engine.
+* Compiler integration.
+* Verified bytecode format.
+* Bytecode interpreter.
+* Resource vault format.
+* Signed manifest format.
+* Licensing format.
+* Update verification framework.
+* Developer SDK.
+* Build orchestration pipeline.
+* Security audit and coverage reporting.
+
+Use established cryptographic primitives and documented Windows security APIs.
+
+Do not invent cryptographic algorithms.
+
+Implement automatic protection coverage across the entire integrated application wherever technically supported.
+
+Do not misrepresent partial function coverage as complete protection.
+
+If a function cannot safely be transformed, identify it and explain why.
+
+Every implemented feature must have:
+
+1. A documented security purpose.
+2. Complete source code.
+3. Input validation.
+4. Defined failure behavior.
+5. Automated tests.
+6. Integration tests where applicable.
+7. Performance measurements.
+8. Documented limitations.
+
+Do not add anti-analysis evasion, security-tool interference, deceptive junk code, undocumented kernel probing, destructive tamper responses, or arbitrary executable rewriting.
+
+Never claim that the resulting application is impossible to reverse engineer or modify.
+
+Document residual risks and recommend server-side enforcement for critical authorization and secrets.
+
+Before declaring a stage complete, build it, run its tests, review its security boundaries, and fix discovered defects when the environment permits.
+
+⸻
+
+23. Documentation and deployment
+
+Provide:
+
+* Complete setup instructions.
+* Visual Studio 2022 configuration.
+* CMake build commands.
+* Dependency requirements.
+* CLI usage.
+* Configuration schema.
+* SDK integration examples.
+* Resource vault format specification.
+* Bytecode instruction specification.
+* Function protection policy documentation.
+* Key generation and rotation procedures.
+* Production signing workflow.
+* License issuance workflow.
+* Update deployment workflow.
+* Recovery procedures.
+* Threat model.
+* Known limitations.
+* Security review checklist.
+* Release verification checklist.
+* Troubleshooting guide.
+
+Include example applications that demonstrate legitimate SDK integration.
+
+Document how to build and test on a clean Windows installation.
+
+⸻
+
+24. Implementation stages
+
+Implement the project in this order:
+
+Stage 1 — Foundation
+
+* Project skeleton.
+* CMake configuration.
+* CLI branding.
+* Configuration parsing.
+* Preset management.
+* Diagnostics.
+* Initial tests.
+
+Stage 2 — Cryptographic engine
+
+* Windows CNG integration.
+* Hashing.
+* Authenticated encryption.
+* Digital signatures.
+* Cryptographic tests.
+
+Stage 3 — Key management
+
+* Key providers.
+* Secure memory management.
+* Key identifiers.
+* Key lifecycle.
+* Development and production separation.
+
+Stage 4 — Resource vault
+
+* Binary format.
+* Writer.
+* Reader.
+* Authentication.
+* Compression limits.
+* Resource SDK.
+
+Stage 5 — Integrity system
+
+* Signed manifests.
+* Component hashing.
+* Verification.
+* Authenticode integration.
+* Safe failure handling.
+
+Stage 6 — Function inventory
+
+* Compiler integration.
+* Function discovery.
+* Ownership classification.
+* Policy evaluation.
+* Coverage reporting.
+
+Stage 7 — Custom VM
+
+* Instruction set.
+* Serialization.
+* Decoder.
+* Verifier.
+* Interpreter.
+* Execution budgets.
+* SDK integration.
+
+Stage 8 — Automatic function protection
+
+* Supported source-level transformations.
+* Developer-owned function integration.
+* Native equivalence testing.
+* Strict coverage enforcement.
+* Performance policies.
+
+Stage 9 — Licensing engine
+
+* Signed licenses.
+* Entitlements.
+* Verification.
+* Rotation.
+* Revocation.
+
+Stage 10 — Secure updates
+
+* Signed metadata.
+* Package verification.
+* Atomic installation.
+* Rollback policy.
+* Recovery.
+
+Stage 11 — Security testing
+
+* Fuzzing.
+* Sanitizers.
+* Security regression tests.
+* Integration testing.
+* Dependency auditing.
+
+Stage 12 — Performance
+
+* Benchmarks.
+* Profiling.
+* Optimization.
+* Memory analysis.
+* Coverage and overhead reporting.
+
+Stage 13 — Release engineering
+
+* Code signing.
+* Build provenance.
+* Release packaging.
+* Documentation.
+* Deployment.
+* Final security review.
+
+Each stage must compile independently before proceeding where the environment permits.
+
+⸻
+
+25. Final quality requirements
+
+Before declaring the project complete, perform a comprehensive review covering:
+
+* Memory safety.
+* Cryptographic correctness.
+* Key lifecycle.
+* Authentication boundaries.
+* Parser safety.
+* Integer arithmetic.
+* File-system safety.
+* Concurrency.
+* Error handling.
+* Resource cleanup.
+* Dependency security.
+* Build reproducibility.
+* Runtime performance.
+* Compatibility.
+* Privacy.
+* Recovery behavior.
+* Security limitations.
+* Function protection coverage.
+* Semantic equivalence.
+* Release artifact verification.
+
+Do not describe the project as 100% secure or unbreakable.
+
+Do not substitute complicated code for meaningful security.
+
+Every protection mechanism must have a documented purpose, threat model, test strategy, and measurable security benefit.
+
+⸻
+
+26. Required deliverables
+
+Provide:
+
+1. Complete project directory structure.
+2. Complete source files.
+3. Complete header files.
+4. CMake configuration.
+5. Visual Studio 2022 setup instructions.
+6. CLI implementation.
+7. Cryptographic engine.
+8. Key-provider implementation.
+9. Resource vault.
+10. Integrity verification.
+11. Automatic function inventory.
+12. Function protection policies.
+13. Custom VM and verifier.
+14. Developer SDK.
+15. Licensing engine.
+16. Secure update framework.
+17. Unit tests.
+18. Integration tests.
+19. Fuzzing configuration.
+20. Benchmarking tools.
+21. Security coverage reports.
+22. Example applications.
+23. Example configurations.
+24. Build and deployment instructions.
+25. Threat model.
+26. Security limitations.
+27. Production signing workflow.
+28. Key rotation and recovery procedures.
+
+Clearly distinguish:
+
+* Implemented functionality.
+* Tested functionality.
+* Untested functionality.
+* Unsupported functionality.
+* Planned functionality.
+* Features requiring independent security review.
+
+⸻
+
+27. Final execution instructions
+
+Take as much time as necessary to produce the strongest practical, custom-engineered, maintainable software protection platform possible.
+
+Do not stop after describing the architecture.
+
+Do not repeatedly provide high-level plans instead of implementing the project.
+
+If you have workspace access, create the actual project files.
+
+Build and test each stage before proceeding.
+
+If a build fails, diagnose and correct the problem.
+
+If a requirement cannot be implemented safely or correctly, explicitly explain the limitation and provide a supported alternative.
+
+Maintain a persistent project checklist so that no requirement is silently forgotten.
+
+If response limits are reached, stop at a clean file or stage boundary and identify the exact next implementation step.
+
+Begin with the architecture, threat model, and complete Stage 1 implementation. Continue through the remaining stages in order, preserving all requirements.
+
+The final objective is a comprehensive Centerra Protect X platform with automatic project-wide protection coverage, custom architecture, verified execution, authenticated resources, secure licensing, signed releases, and rigorous security validation.

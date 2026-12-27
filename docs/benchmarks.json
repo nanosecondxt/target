@@ -1,0 +1,22 @@
+{
+  "cliStartupMedianNs": 5841900,
+  "trials": 5,
+  "metrics": {
+    "cachedLookupNs": 37.06,
+    "inputBytes": 65536,
+    "licenseNs": 101164.0,
+    "manifestNs": 752718.0,
+    "mix": {
+      "iterations": 200000,
+      "nativeNs": 0.627,
+      "ratio": 20.394736842105264,
+      "vmNs": 12.7875
+    },
+    "packNs": 2298496.0,
+    "packRawNs": 2408140.0,
+    "peakWorkingSet": 7299072,
+    "updateNs": 100806.0,
+    "vaultBytes": 461,
+    "verifyAndLoadNs": 349199.0
+  }
+}

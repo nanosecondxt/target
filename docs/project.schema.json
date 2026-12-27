@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Centerra development build v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}$"
+    },
+    "build": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}$"
+    },
+    "release": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "mode": {
+      "const": "development"
+    },
+    "preset": {
+      "enum": [
+        "light",
+        "medium",
+        "high",
+        "enterprise",
+        "maximum"
+      ]
+    },
+    "resources": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?![\\\\/])[^\\u0000:*?\"<>|]+$"
+    },
+    "output": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?![\\\\/])[^\\u0000:*?\"<>|]+$"
+    },
+    "budget": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "signedManifests": {
+          "const": true
+        },
+        "authenticatedResources": {
+          "const": true
+        },
+        "verifiedBytecode": {
+          "const": true
+        },
+        "secureBuild": {
+          "const": true
+        },
+        "failClosed": {
+          "const": true
+        }
+      },
+      "required": []
+    },
+    "functionProtection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "defaultPolicy": {
+          "enum": [
+            "automatic",
+            "native",
+            "verified_vm",
+            "required"
+          ]
+        },
+        "include": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}/\\*\\*$"
+          },
+          "minItems": 1
+        },
+        "exclude": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}/\\*\\*$"
+          }
+        },
+        "overrides": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[0-9a-f]{64}$": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "policy": {
+                  "enum": [
+                    "automatic",
+                    "native",
+                    "verified_vm",
+                    "required",
+                    "excluded"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}$"
+                }
+              },
+              "required": [
+                "policy",
+                "reason"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "defaultPolicy",
+        "include",
+        "exclude",
+        "overrides"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "project",
+    "build",
+    "release",
+    "mode",
+    "preset",
+    "resources",
+    "output"
+  ],
+  "dependentRequired": {
+    "budget": [
+      "functionProtection"
+    ]
+  }
+}
